@@ -6,9 +6,9 @@ A centralized, responsive, role-based web platform for citizen grievance redress
 
 ## 🌐 Live Production Deployment
 
-- **Production URL:** [https://brandshield-ai-five.vercel.app](https://brandshield-ai-five.vercel.app)
-- **Vercel Project Dashboard:** [https://vercel.com/jaideep-tech-ais-projects/brandshield-ai](https://vercel.com/jaideep-tech-ais-projects/brandshield-ai)
-- **API Health Check:** [https://brandshield-ai-five.vercel.app/api/health](https://brandshield-ai-five.vercel.app/api/health)
+- **Production URL:** [https://digital-complaint-management-system-rho.vercel.app](https://digital-complaint-management-system-rho.vercel.app)
+- **Vercel Project Dashboard:** [https://vercel.com/jaideep-tech-ais-projects/digital-complaint-management-system](https://vercel.com/jaideep-tech-ais-projects/digital-complaint-management-system)
+- **API Health Check:** [https://digital-complaint-management-system-rho.vercel.app/api/health](https://digital-complaint-management-system-rho.vercel.app/api/health)
 
 ---
 
