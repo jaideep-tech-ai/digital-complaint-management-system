@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Complaint & Grievance Management System (DCGMS)</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231e40af'><path d='M12 2L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-3zm0 4a3 3 0 110 6 3 3 0 010-6zm5 11.13C15.69 18.28 13.91 19 12 19s-3.69-.72-5-1.87V16c0-1.66 3.34-2.5 5-2.5s5 .84 5 2.5v1.13z'/></svg>">
+</head>
+<body>
+
+  <!-- Top Informational Bar -->
+  <div class="top-bar">
+    <div>
+      <span>National Public & Consumer Grievance Portal | 24/7 Redressal Cell</span>
+    </div>
+    <div>
+      <span>Emergency Helpline: <strong>1915</strong></span>
+      <a href="https://consumerhelpline.gov.in/" target="_blank" rel="noopener">National Helpline Reference</a>
+      <a href="#track" onclick="switchView('track')">Quick Track</a>
+    </div>
+  </div>
+
+  <!-- Main Sticky Header -->
+  <header class="site-header">
+    <div class="header-container">
+      <div class="brand-section">
+        <div class="brand-icon">⚖</div>
+        <div class="brand-text">
+          <h1>GrievancePortal</h1>
+          <p>Digital Complaint & Grievance Management System</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="nav-btn active" data-view="lodge">
+          <span>📝</span> Lodge Grievance
+        </button>
+        <button class="nav-btn" data-view="track">
+          <span>🔍</span> Track Status
+        </button>
+        <button class="nav-btn" data-view="citizen">
+          <span>👤</span> Citizen Dashboard
+        </button>
+        <button class="nav-btn" data-view="officer">
+          <span>📋</span> Officer Desk (L1)
+        </button>
+        <button class="nav-btn" data-view="supervisor">
+          <span>⚠️</span> Supervisor (L2)
+        </button>
+        <button class="nav-btn" data-view="admin">
+          <span>📊</span> Admin & Analytics
+        </button>
+      </nav>
+
+      <div class="role-badge-selector">
+        <span>Active Role:</span>
+        <select id="role-select" title="Switch User Role to test different perspectives">
+          <option value="CITIZEN">Citizen (Complainant)</option>
+          <option value="OFFICER_L1">Officer L1 (Grievance Handler)</option>
+          <option value="SUPERVISOR">Supervisor L2 (Nodal Officer)</option>
+          <option value="ADMIN">Admin L3 (Appellate Authority)</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main View Container -->
+  <main class="main-content">
+
+    <!-- ====================================================================
+         VIEW 1: LODGE GRIEVANCE (Citizen Filing)
+         ==================================================================== -->
+    <section id="view-lodge" class="view-section active">
+      <div class="page-header">
+        <h2>Register an Official Grievance</h2>
+        <p>Submit your complaint directly to the responsible civic or consumer department. Every complaint is assigned a verified tracking token and monitored under strict statutory SLAs.</p>
+      </div>
+
+      <div class="card">
+        <form id="lodge-complaint-form">
+          <div class="card-title">
+            <span>1. Complainant Identification</span>
+            <span style="font-size: 0.8rem; font-weight: normal; color: var(--gray-500);"><span class="required">*</span> Required fields</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="citizen_name">Full Name <span class="required">*</span></label>
+              <input type="text" id="citizen_name" name="citizen_name" class="form-control" placeholder="e.g. Rahul Sharma" required>
+            </div>
+            <div class="form-group">
+              <label for="citizen_phone">Mobile Number <span class="required">*</span></label>
+              <input type="tel" id="citizen_phone" name="citizen_phone" class="form-control" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+              <span class="form-hint">Used for SMS tracking updates & verification.</span>
+            </div>
+            <div class="form-group">
+              <label for="citizen_email">Email Address</label>
+              <input type="email" id="citizen_email" name="citizen_email" class="form-control" placeholder="name@example.com">
+            </div>
+          </div>
+
+          <div class="card-title" style="margin-top: 24px;">
+            <span>2. Department & Category Allocation</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="dept-select">Concerned Department <span class="required">*</span></label>
+              <select id="dept-select" name="department_id" class="form-control" required>
+                <option value="">Loading departments...</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="cat-select">Grievance Category <span class="required">*</span></label>
+              <select id="cat-select" name="category_name" class="form-control" required>
+                <option value="">-- First choose a department above --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="severity-select">Urgency / Severity Level <span class="required">*</span></label>
+              <select id="severity-select" name="severity" class="form-control" required>
+                <option value="MEDIUM">Medium Priority (Standard SLA)</option>
+                <option value="HIGH">High Priority (Urgent Attention)</option>
+                <option value="CRITICAL">Critical / Emergency (Immediate Danger)</option>
+                <option value="LOW">Low Priority (Routine Inquiry)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card-title" style="margin-top: 24px;">
+            <span>3. Grievance Specifics & Evidence</span>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label for="title">Grievance Subject / Title <span class="required">*</span></label>
+              <input type="text" id="title" name="title" class="form-control" placeholder="Brief summary (e.g. Major water pipeline leak flooding road outside Gate 2)" required>
+            </div>
+            <div class="form-group full-width">
+              <label for="description">Detailed Description & Facts <span class="required">*</span></label>
+              <textarea id="description" name="description" class="form-control" placeholder="Describe the incident with dates, specific locations, past reference numbers if any, and exact relief sought." required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="pincode">Area Postal Pincode <span class="required">*</span></label>
+              <input type="text" id="pincode" name="pincode" class="form-control" placeholder="6-digit Pincode (e.g. 110001)" pattern="[0-9]{6}" required>
+            </div>
+            <div class="form-group">
+              <label for="address_details">Landmark / Street Address</label>
+              <input type="text" id="address_details" name="address_details" class="form-control" placeholder="House/Plot No, Street, Landmark">
+            </div>
+            <div class="form-group full-width">
+              <label for="attachments">Attach Supporting Photos / Documents (Optional)</label>
+              <input type="file" id="attachments" name="attachments" class="form-control" accept="image/*,application/pdf" multiple>
+              <span class="form-hint">Accepted formats: JPG, PNG, PDF up to 10MB. Clear photographic evidence speeds up inspection.</span>
+            </div>
+          </div>
+
+          <div style="margin-top: 28px; display: flex; justify-content: flex-end; gap: 12px;">
+            <button type="reset" class="btn btn-secondary">Clear Form</button>
+            <button type="submit" id="submit-complaint-btn" class="btn btn-primary btn-lg">
+              Submit Official Grievance
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 2: TRACK STATUS (Live Timeline)
+         ==================================================================== -->
+    <section id="view-track" class="view-section">
+      <div class="page-header">
+        <h2>Live Grievance Tracking & Verification</h2>
+        <p>Enter your unique Complaint Token to inspect the real-time status, assigned grievance redressal officer, SLA deadline, and chronological audit history.</p>
+      </div>
+
+      <div class="card">
+        <div class="search-box-container">
+          <input type="text" id="tracking-input" class="search-box-input" placeholder="Enter Complaint Token (e.g. CMP-20261124-10021)" autofocus>
+          <button id="track-search-btn" class="btn btn-primary btn-lg">Track Complaint</button>
+        </div>
+
+        <div class="quick-tokens">
+          <span>Click to try sample demo grievances:</span>
+          <button type="button" class="token-pill" data-token="CMP-20261124-10021">💧 Water Leak (CMP-10021)</button>
+          <button type="button" class="token-pill" data-token="CMP-20261124-20045">⚡ Power Outage (CMP-20045)</button>
+          <button type="button" class="token-pill" data-token="CMP-20261121-30089">⚠️ Breached Pothole (CMP-30089)</button>
+          <button type="button" class="token-pill" data-token="CMP-20261122-40112">✅ Resolved Dumpster (CMP-40112)</button>
+          <button type="button" class="token-pill" data-token="CMP-20261118-50201">⭐ Closed Refund (CMP-50201)</button>
+        </div>
+      </div>
+
+      <!-- Tracking Results Card Populated by JS -->
+      <div id="tracking-result-container">
+        <div style="text-align: center; padding: 40px; color: var(--gray-500);">
+          <p style="font-size: 1.05rem;">Enter a Complaint Token above or select one of the sample cases to view real-time tracking.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 3: CITIZEN DASHBOARD
+         ==================================================================== -->
+    <section id="view-citizen" class="view-section">
+      <div class="page-header">
+        <h2>Citizen Redressal Dashboard</h2>
+        <p>Overview of all grievances submitted from this device or across your registered contact details.</p>
+      </div>
+
+      <div id="citizen-stats-cards" class="stats-grid"></div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>My Filed Grievances</span>
+          <button class="btn btn-primary btn-sm" onclick="switchView('lodge')">+ File New Grievance</button>
+        </div>
+        <div id="citizen-complaints-list">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 4: OFFICER DESK (L1)
+         ==================================================================== -->
+    <section id="view-officer" class="view-section">
+      <div class="page-header">
+        <h2>Grievance Redressal Officer Desk (L1)</h2>
+        <p>Operational work queue for department case handlers. Acknowledge assignments, issue citizen information requests, record investigation progress, and submit final redressal proof.</p>
+      </div>
+
+      <div class="card" style="padding: 16px 24px;">
+        <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
+          <div style="flex: 1; min-width: 200px;">
+            <label style="font-size: 0.8rem; font-weight: 600; color: var(--gray-600);">Filter by Department:</label>
+            <select id="officer-dept-filter" class="form-control" onchange="loadOfficerQueue()">
+              <option value="">All Departments</option>
+              <option value="dept-water">Water Supply & Drainage</option>
+              <option value="dept-elec">Electricity Distribution</option>
+              <option value="dept-roads">Roads & Public Works</option>
+              <option value="dept-sanitation">Waste Management & Sanitation</option>
+              <option value="dept-consumer">Consumer Protection Forum</option>
+            </select>
+          </div>
+          <div style="flex: 1; min-width: 200px;">
+            <label style="font-size: 0.8rem; font-weight: 600; color: var(--gray-600);">Filter by Status:</label>
+            <select id="officer-status-filter" class="form-control" onchange="loadOfficerQueue()">
+              <option value="">All Statuses</option>
+              <option value="SUBMITTED">Newly Submitted</option>
+              <option value="ASSIGNED">Assigned</option>
+              <option value="UNDER_INVESTIGATION">Under Investigation</option>
+              <option value="INFO_REQUESTED">Information Requested</option>
+              <option value="RESOLVED">Resolved</option>
+            </select>
+          </div>
+          <div style="padding-top: 20px;">
+            <button class="btn btn-secondary" onclick="loadOfficerQueue()">↻ Refresh Queue</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Active Case Queue</span>
+        </div>
+        <div id="officer-queue-container"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 5: SUPERVISOR (L2)
+         ==================================================================== -->
+    <section id="view-supervisor" class="view-section">
+      <div class="page-header">
+        <h2>Department Nodal Officer & Escalation Console (L2)</h2>
+        <p>Oversee department-level SLA adherence. Monitor automated breach escalations, review contested closures, and reassign stalled cases.</p>
+      </div>
+
+      <div id="supervisor-alert-banner" style="display: none; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 14px 20px; border-radius: var(--radius-md); margin-bottom: 20px; font-size: 0.95rem;">
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Escalated & SLA-Breached Grievance Queue</span>
+          <button class="btn btn-secondary btn-sm" onclick="loadSupervisorQueue()">↻ Refresh Escalations</button>
+        </div>
+        <div id="supervisor-queue-container"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 6: ADMIN & ANALYTICS (L3)
+         ==================================================================== -->
+    <section id="view-admin" class="view-section">
+      <div class="page-header">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+          <div>
+            <h2>Executive Analytics & Appellate Governance (L3)</h2>
+            <p>System-wide health indicators, cross-departmental SLA compliance rates, resolution velocity, and automated SLA watchdog execution.</p>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <button id="trigger-sla-btn" class="btn btn-warning" onclick="triggerSlaCheck()">
+              ⚡ Run SLA Watchdog Check
+            </button>
+            <button class="btn btn-secondary" onclick="triggerSeedDemo()">
+              ↻ Seed Demo Data
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Stats Grid -->
+      <div id="admin-stats-grid" class="stats-grid"></div>
+
+      <!-- Department Performance Table -->
+      <div class="card">
+        <div class="card-title">
+          <span>Department Performance & SLA Compliance Matrix</span>
+        </div>
+        <div id="admin-dept-table-container"></div>
+      </div>
+
+      <!-- Recent System Audit Log -->
+      <div class="card">
+        <div class="card-title">
+          <span>System-Wide Redressal Audit Trail (Real-Time Events)</span>
+        </div>
+        <div id="admin-recent-activity"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================================================================
+       MODALS
+       ==================================================================== -->
+
+  <!-- 1. Submission Success Modal -->
+  <div id="submission-success-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="color: var(--success); display: flex; align-items: center; gap: 8px;">
+          ✓ Grievance Registered Successfully
+        </h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body" style="text-align: center;">
+        <p style="color: var(--gray-600); margin-bottom: 16px;">
+          Your grievance has been formally entered into the central registry. Please preserve your unique tracking token below:
+        </p>
+
+        <div style="background: var(--gray-100); border: 2px dashed var(--primary); padding: 18px; border-radius: var(--radius-md); margin-bottom: 20px;">
+          <div style="font-size: 0.85rem; color: var(--gray-500); text-transform: uppercase; font-weight: 600;">Unique Tracking Token</div>
+          <div id="modal-token-display" style="font-size: 1.8rem; font-weight: 800; color: var(--primary); font-family: monospace; letter-spacing: 0.05em; margin: 4px 0;">
+            CMP-XXXXXXXX-XXXXX
+          </div>
+          <button id="modal-copy-btn" class="btn btn-secondary btn-sm" style="margin-top: 6px;">
+            📋 Copy Token
+          </button>
+        </div>
+
+        <div style="background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius-sm); padding: 12px; text-align: left; font-size: 0.85rem; color: var(--gray-700); margin-bottom: 20px;">
+          <div>Department: <strong id="modal-dept-display">-</strong></div>
+          <div>Assigned Officer: <strong id="modal-officer-display">-</strong></div>
+          <div>Target SLA Window: <strong id="modal-sla-display">-</strong></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary modal-cancel-btn">Close</button>
+        <button id="modal-track-now-btn" class="btn btn-primary">Track This Complaint Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Officer Action Modal -->
+  <div id="officer-action-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Update Grievance Status & Redressal</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <form id="officer-action-form">
+        <div class="modal-body">
+          <input type="hidden" id="action-complaint-id">
+          <div id="action-modal-complaint-summary"></div>
+
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label for="action-type-select">Action to Perform <span class="required">*</span></label>
+            <select id="action-type-select" class="form-control" required>
+              <option value="UNDER_INVESTIGATION">Mark as 'Under Investigation' (Technician / Officer Assigned)</option>
+              <option value="INFO_REQUESTED">Request Additional Documents / Info from Citizen</option>
+              <option value="RESOLVE">Resolve Grievance (File Official Redressal Summary & Proof)</option>
+              <option value="ESCALATE_L2">Escalate to Department Supervisor (Level 2)</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label for="action-remarks">Action Remarks / Resolution Details <span class="required">*</span></label>
+            <textarea id="action-remarks" class="form-control" placeholder="Provide complete facts of the action taken, site visit notes, or resolution summary..." required></textarea>
+          </div>
+
+          <div id="action-proof-group" class="form-group" style="display: none; margin-bottom: 16px;">
+            <label for="action-proof-file">Upload Redressal Proof Document / Photo</label>
+            <input type="file" id="action-proof-file" class="form-control" accept="image/*,application/pdf">
+            <span class="form-hint">Upload site inspection photos, clearance receipt, or work completion memo.</span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit Official Action</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Citizen Feedback Modal -->
+  <div id="feedback-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Rate Grievance Resolution (CSAT)</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <form id="feedback-form">
+        <div class="modal-body">
+          <input type="hidden" id="feedback-complaint-id">
+          <p style="color: var(--gray-600); margin-bottom: 16px;">
+            Your feedback directly impacts officer accountability and departmental performance ratings.
+          </p>
+
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label for="feedback-stars">Resolution Rating <span class="required">*</span></label>
+            <select id="feedback-stars" class="form-control" required>
+              <option value="5">★★★★★ - Excellent (Fully Satisfied)</option>
+              <option value="4">★★★★☆ - Good (Prompt Redressal)</option>
+              <option value="3">★★★☆☆ - Average (Acceptable)</option>
+              <option value="2">★★☆☆☆ - Poor (Delayed or Incomplete)</option>
+              <option value="1">★☆☆☆☆ - Very Poor (Unsatisfied)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="feedback-text">Feedback Comments</label>
+            <textarea id="feedback-text" class="form-control" placeholder="Share your experience regarding resolution timeliness, officer professionalism, or suggestions."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-success">Accept & Formally Close Case</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Citizen Dispute / Reopen Modal -->
+  <div id="dispute-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="color: var(--danger);">Contest / Reopen Grievance</h3>
+        <button class="modal-close-btn">&times;</button>
+      </div>
+      <form id="dispute-form">
+        <div class="modal-body">
+          <input type="hidden" id="dispute-complaint-id">
+          <p style="color: var(--gray-700); margin-bottom: 16px;">
+            If the problem persists or the reported resolution was not carried out on the ground, state your reasons below. This grievance will immediately reopen and escalate to the Nodal Supervisor.
+          </p>
+
+          <div class="form-group">
+            <label for="dispute-reason">Reason for Contesting Resolution <span class="required">*</span></label>
+            <textarea id="dispute-reason" class="form-control" placeholder="Explain why the problem was not adequately redressed..." required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary modal-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-danger">Reopen & Escalate to Supervisor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>
+      <strong>Digital Complaint & Grievance Management System (DCGMS)</strong> &bull; Centralized Redressal Architecture
+    </p>
+    <p style="margin-top: 6px; font-size: 0.8rem;">
+      Designed in compliance with statutory Citizen Charters, ISO 10002 Grievance Handling standards, and DPDP Data Privacy guidelines.
+    </p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

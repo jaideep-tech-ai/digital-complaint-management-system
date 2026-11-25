@@ -1,0 +1,26 @@
+{
+  "name": "digital-complaint-management-system",
+  "version": "1.0.0",
+  "description": "Digital Complaint & Grievance Management System (DCGMS) - Public and consumer grievance redressal platform with real-time tracking, statutory SLA enforcement, and multi-tier escalation.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.x"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "multer": "^2.5.0"
+  }
+}
